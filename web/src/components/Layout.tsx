@@ -255,7 +255,12 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-muted">
-          <span>© {new Date().getUTCFullYear()} Papercliped contributors · MCP and ePaperclip MIT · Connect separately licensed · Independent of Paperclip AI</span>
+          <span className="min-w-0 break-words text-sm text-ink">
+            © {new Date().getUTCFullYear()} Papercliped contributors.
+            {" "}<AppLink to="https://github.com/OpenSourcx/papercliped/blob/main/LICENSE" className="underline underline-offset-2">Papercliped MCP (MIT)</AppLink>
+            {" · "}<AppLink to="https://github.com/OpenSourcx/papercliped-engine/blob/main/NOTICE" className="underline underline-offset-2">ePaperclip licenses and notices</AppLink>
+            {" · "}Independent of upstream Paperclip AI. Connect is a separate hosted service.
+          </span>
           <span>No trackers. No third-party scripts.</span>
         </div>
       </div>
