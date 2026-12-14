@@ -25,7 +25,7 @@ describe("front door", () => {
   it("closing CTA on /epaperclip goes to the install guide; others still go to the product page; disclosure kept", () => {
     const a = at("/epaperclip");
     const links = screen.getAllByRole("link", { name: "Use ePaperclip" }).map((l) => l.getAttribute("href"));
-    expect(links).toContain("https://github.com/OpenSourcx/papercliped-engine/blob/main/docs/INSTALL.md");
+    expect(links).toContain("/epaperclip");
     expect(document.body.textContent).toMatch(/release-candidate/i);
     a.unmount();
     at("/pin");

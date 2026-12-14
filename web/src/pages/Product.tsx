@@ -87,7 +87,6 @@ const STORIES: Record<ProductName, Story> = {
   },
 };
 
-const INSTALL_URL = "https://github.com/OpenSourcx/papercliped-engine/blob/main/docs/INSTALL.md";
 const FLOW = [
   { n: "01", title: "Choose your system", desc: "Use ePaperclip locally or enable a managed access option when released." },
   { n: "02", title: "Prove it's yours", desc: "Sign in with your Papercliped identity and approve pairing from the device's own administrator." },
