@@ -2,9 +2,9 @@
 
 Papercliped connects AI apps (Claude, ChatGPT, Codex, any MCP client) to a Paperclip instance. This file is read by Claude Code (`CLAUDE.md`) and Codex (`AGENTS.md`); keep the two identical.
 
-## Every push is a release
+## Work by PR; release deliberately
 
-Use the **release** skill (`.claude/skills/release/SKILL.md`, `.agents/skills/release/SKILL.md`) before every push to `main`: pick Major.Minor.Patch, add the user-facing entry under `## Unreleased` in `CHANGELOG.md`, run `node scripts/version.mjs <major|minor|patch> "<title>"`, and write the commit description as the release note. CI publishes to npm, tags the commit and creates the GitHub release.
+Use a reviewable PR for standard code, docs and configuration changes. Record user-facing changes under Unreleased; do not bump versions for routine work. For an approved release, use the **release** skill in either agent skill directory, merge the version bump by PR, then dispatch the release workflow from main with the reviewed full commit SHA. A merge alone does not publish.
 
 ## Map
 

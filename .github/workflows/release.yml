@@ -1,12 +1,12 @@
 name: Release
-# Every push to main checks the version in package.json. If `v<version>` isn't released yet, this tests, publishes both npm
-# packages, then tags that exact commit and creates the GitHub release. Bumping the version on main is the whole release:
-# nobody pushes tags by hand. npm trusted publishing (OIDC): no npm token is stored anywhere; register this exact filename
-# (release.yml) on npmjs.com for both packages. See docs/RELEASING.md.
+# Publish only by explicit dispatch from main. Keep this filename for npm Trusted Publishing.
 on:
-  push:
-    branches: [main]
-  workflow_dispatch: # re-run by hand (e.g. after fixing the npm setup); still releases only an unreleased version
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full SHA of the reviewed main commit to release
+        required: true
+        type: string
 permissions:
   contents: write   # tag + GitHub release
   id-token: write   # npm trusted publishing (OIDC)
@@ -15,8 +15,17 @@ concurrency:
   cancel-in-progress: false
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      - name: Verify reviewed release commit
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          if [[ ! "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]] || [[ "$EXPECTED_SHA" != "$GITHUB_SHA" ]]; then
+            echo "::error::Dispatch main with the exact full SHA of the reviewed commit."
+            exit 1
+          fi
       - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
 
@@ -27,7 +36,7 @@ jobs:
           echo "version=$ver" >> "$GITHUB_OUTPUT"
           echo "tag=v$ver" >> "$GITHUB_OUTPUT"
           if git ls-remote --exit-code --tags origin "refs/tags/v$ver" >/dev/null; then
-            echo "::warning title=No new version::v$ver is already released, so this push ships nothing. Every push to main should bump the version (node scripts/version.mjs patch|minor|major; see .agents/skills/release/SKILL.md)."
+            echo "::warning title=No new version::v$ver is already released, so this dispatch ships nothing."
             echo "release=false" >> "$GITHUB_OUTPUT"
           else
             echo "release=true" >> "$GITHUB_OUTPUT"

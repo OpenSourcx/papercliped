@@ -1,11 +1,11 @@
 ---
 name: release
-description: Version, describe and ship every push. Use before EVERY commit you push to main (code, docs or config) — it decides Major.Minor.Patch, bumps every version string with scripts/version.mjs, writes the changelog entry and the commit description that become the release notes, and checks CI publishes it. Also use when setting up the same release flow in a new repository.
+description: Prepare and verify an explicitly approved Papercliped release. Do not use for routine pull requests.
 ---
 
-# Release: every push is a version
+# Release: deliberate publication
 
-Every push to `main` ships as a release. CI (`.github/workflows/release.yml`) reads the version in `package.json`; if `v<version>` isn't tagged yet it tests, publishes the npm packages, tags that exact commit and creates the GitHub release. So **every push carries a new version**, and the commit description is what people read.
+Standard work lands by PR without a version bump. For an approved release, prepare the version bump in a PR, merge it after checks pass, then dispatch Release from main with the reviewed full SHA. Only the dispatch publishes.
 
 ## 1. Pick the bump (Major.Minor.Patch)
 
@@ -54,15 +54,15 @@ vX.Y.Z: <what this release does, in plain words>
 <Anything users must do: "Reconnect Claude", "Run the migration", or "Nothing to do".>
 ```
 
-Then the repository's own commit trailers. One release per push: if you have several commits, bump once in the last one and describe them all there.
+Then the repository's own commit trailers. Bump once in the release PR and describe the whole release.
 
-## 5. Before pushing
+## 5. Before merging the release PR
 
-Run the checks CI runs (here: `npm run build && npm test`, `npm --prefix plugin test`, `npm --prefix web test`, `node scripts/check-packages.mjs`). If CI fails before anything was published, fix it and push again with the same version.
+Run the checks CI runs (here: `npm run build && npm test`, `npm --prefix plugin test`, `npm --prefix web test`, `node scripts/check-packages.mjs`). If CI fails before anything was published, fix the release PR with the same version.
 
-## 6. After pushing
+## 6. Dispatch and verify
 
-Watch the **Release** workflow for that commit. Success = both packages on npm at the new version, tag `vX.Y.Z` on the commit, GitHub release with the notes. If it fails before "Publish", fix and push again (same version). If one package published and the other didn't, re-run the workflow: published versions are skipped and the tag is made last.
+When approved, select **Run workflow** on main and enter the reviewed full commit SHA (or use gh workflow run release.yml --ref main -f expected_sha=<full-sha>). Watch the **Release** workflow for that commit. Success = both packages on npm at the new version, tag `vX.Y.Z` on the commit, GitHub release with the notes. If it fails before "Publish", fix by PR (same version), then dispatch the new reviewed SHA. If one package published and the other didn't, re-run the workflow: published versions are skipped and the tag is made last.
 
 ## Adopting this in another repository
 

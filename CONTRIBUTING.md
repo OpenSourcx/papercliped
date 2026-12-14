@@ -58,7 +58,7 @@ CI runs the same checks. Two hard rules: **never commit secrets**, and **never w
 
 ## Releases
 
-Every push to `main` is a release: maintainers bump the version (Major.Minor.Patch) with `node scripts/version.mjs`, and CI publishes to npm, tags the commit and writes the GitHub release from the changelog and the commit description. Pull requests are squash-merged so each one becomes one clean release. The full rules are in [the release skill](.agents/skills/release/SKILL.md) and [docs/RELEASING.md](docs/RELEASING.md).
+Routine changes land by PR without publishing. For a planned release, maintainers bump the version (Major.Minor.Patch) in a separate PR with `node scripts/version.mjs`, then explicitly dispatch the release workflow from main at the reviewed commit. The full rules are in [the release skill](.agents/skills/release/SKILL.md) and [docs/RELEASING.md](docs/RELEASING.md).
 
 ## From first PR to maintainer
 

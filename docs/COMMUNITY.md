@@ -63,7 +63,7 @@ Keep the list of Maintainers on Discord identical to GitHub's. Remove roles when
 
 ## 7. Releases into Discord automatically
 
-Every push to `main` becomes a GitHub release (see [RELEASING.md](RELEASING.md)). To post them:
+An approved release is explicitly dispatched from `main` (see [RELEASING.md](RELEASING.md)). To post them:
 
 1. In `#releases-feed`: **Edit Channel → Integrations → Webhooks → New Webhook**, copy its URL.
 2. GitHub → repository **Settings → Webhooks → Add webhook**. Payload URL: the Discord URL **with `/github` added at the end**. Content type `application/json`. **Let me select individual events → Releases** only.

@@ -127,7 +127,7 @@ npm install && npm test
 - Bugs and feature requests: [issues](https://github.com/OpenSourcx/papercliped/issues/new/choose)
 - Contributing (setup, checks, the path from first PR to maintainer): [CONTRIBUTING.md](CONTRIBUTING.md)
 - Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-- Every push to `main` is a release: [changelog](CHANGELOG.md) · [how releases work](docs/RELEASING.md)
+- Releases are explicitly dispatched from `main`: [changelog](CHANGELOG.md) · [how releases work](docs/RELEASING.md)
 
 ## License
 
